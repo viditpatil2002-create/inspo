@@ -255,7 +255,7 @@ input::placeholder{color:#2a2a2a}
 <div id="toast"></div>
 <script>
 // ── CONFIG
-var AK = "sk-ant-" + "api03-CxsXF3ek2xv8YU5qFDzNhsz_YHaEMrvuYDbkJfw9gb9PQI7lzlhMghT4J-Mix70scPpWbYEv8xuz7GNXm_XZfQ-uyFwtQAA";
+var AK = "sk-ant-" + "api03-Q2aArcqcTBUBykW70eiQpzNk6H2WqGT-B8PztSI409dE83gTp7XZVXE2mowMDMBMsPLMKMoRQweYb3ii_zK4QQ-dvj8MwAA ;
 var SRCC = {"Collect UI":"#FF6B6B","Screenlane":"#FFB800","Nicelydone":"#00C9A7","UI Design Daily":"#6C63FF","Mobbin":"#A78BFA","Dribbble":"#EA4C89","Behance":"#6B9FFF","Awwwards":"#FFCC00","Godly":"#FF8E8E","CodePen":"#47CF73","CSS-Tricks":"#FF9F43","Codrops":"#E8175D","Framer":"#5B9FFF","Toolfolio":"#D4FF4E","Stripe":"#635BFF","Linear":"#5E6AD2","Vercel":"#eaeaea","Notion":"#F5F5F5","Figma":"#FF7262","Raycast":"#FF6363","Arc":"#4FACFE","Apple":"#aaaaaa"};
 var sc = function(n){ return SRCC[n] || "#888"; };
 var QK = ["Figma component","React + Tailwind","CSS only","Framer prototype","Webflow section","Design tokens"];
@@ -331,12 +331,16 @@ function callAI(msg, sys){
 }
 
 function sp(q, ex){
-  return "You are a senior UI/product designer. Return 10 UI component variations for: \""+q+"\"\n"
+  return "You are a senior UI/product designer curating inspiration for: \""+q+"\"\n"
+    +"Return 10 UI component variations ALL directly related to: \""+q+"\"\n"
     +(ex&&ex.length?"MUST BE DIFFERENT from: "+ex.slice(-8).join("|")+"\n":"")
-    +"Rules: different industry per card, different layout, different style.\n"
-    +"CRITICAL: Return ONLY a valid JSON array. No markdown fences. No special chars like arrows or dashes inside strings.\n"
+    +"IMPORTANT: Every single result must be a direct variation of \""+q+"\". Do not go off-topic.\n"
+    +"Vary ONLY: industry context, layout style, color scheme. Keep the core pattern identical.\n"
+    +"Example: if query is 'glassmorphism UI' — all 10 must be glassmorphism. One is a music player, one is a login form, one is a dashboard — but ALL use glassmorphism.\n"
+    +"Example: if query is 'product card' — all 10 must be product cards. Different industries (fashion, SaaS, food, crypto) but all product cards.\n"
+    +"Return ONLY a valid JSON array. No markdown. No special characters like arrows in strings.\n"
     +"Sources to mix: Collect UI, Screenlane, Nicelydone, UI Design Daily, Mobbin, Dribbble, Behance, CodePen, Framer, Toolfolio, Awwwards, Godly, Codrops, CSS-Tricks\n"
-    +'Schema (follow exactly): [{"title":"Nike Product Card","source":"Dribbble","url":"https://dribbble.com/search/product-card","pattern":"product-card","industry":"e-commerce","style":"minimal dark","description":"Image-first layout with brand, name, price, rating. Hover reveals quick-add button.","tags":["product","card"],"content":{"headline":"Air Max 270","sub":"Nike Running","price":"$149","tag":"New Arrival","stat":"4.8","cta":"Add to Cart","meta":"Free shipping"}}]';
+    +'[{"title":"Spotify Glass Player","source":"Dribbble","url":"https://dribbble.com/search/glassmorphism","pattern":"glassmorphism","industry":"music","style":"dark glass","description":"Music player with frosted glass card, album art blur background, glass controls.","tags":["glass","music","player"],"content":{"headline":"Blinding Lights","sub":"The Weeknd","price":"","tag":"Now Playing","stat":"3:24","cta":"Follow","meta":"128 BPM"}}]';
 }
 
 function parseCards(t){
@@ -416,6 +420,18 @@ function liveDemo(card){
   var txt      = (card.title+" "+(card.tags||[]).join(" ")).toLowerCase();
   var co       = card.content||{};
   var industry = (card.industry||"").toLowerCase();
+  var qtxt     = (ST.q||"").toLowerCase();
+  // If card has no pattern, infer from search query so visuals stay on-topic
+  if(!pattern){
+    if(/glass|blur|frosted|morphi/.test(qtxt)) pattern="glassmorphism";
+    else if(/dashboard|analytic|chart|metric|stat/.test(qtxt)) pattern="dashboard";
+    else if(/product.card|card.hover|feature.card/.test(qtxt)) pattern="product-card";
+    else if(/nav|sidebar|menu/.test(qtxt)) pattern="navigation";
+    else if(/button|form|input|cta/.test(qtxt)) pattern="button";
+    else if(/modal|dialog|popup/.test(qtxt)) pattern="modal";
+    else if(/mobile|ios|app/.test(qtxt)) pattern="mobile";
+    else if(/micro|toggle|interaction/.test(qtxt)) pattern="micro";
+  }
 
   function src(){ return '<div style="position:absolute;top:8px;right:10px;font-family:\'JetBrains Mono\',monospace;font-size:6.5px;color:'+color+';opacity:.3;text-transform:uppercase;letter-spacing:.07em">'+card.source+'</div>'; }
   function tr(s,n){ var t=String(s||""); return t.length>n?t.slice(0,n-1)+"\u2026":t; }
