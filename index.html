@@ -12,7 +12,7 @@ button,input{font-family:inherit}
 input::placeholder{color:#2a2a2a}
 ::-webkit-scrollbar{width:3px}
 ::-webkit-scrollbar-thumb{background:#1e1e1e;border-radius:2px}
-#search{position:fixed;inset:0;z-index:100;background:#080808;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;text-align:center;transition:opacity .5s,transform .5s}
+#search{position:fixed;inset:0;z-index:100;background:#080808;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px 130px;text-align:center;transition:opacity .5s,transform .5s;overflow-y:auto}
 #search.out{opacity:0;pointer-events:none;transform:scale(.97)}
 .logo{font-family:'Syne',sans-serif;font-size:clamp(60px,11vw,108px);font-weight:800;letter-spacing:-6px;line-height:.9}
 .acc{color:#D4FF4E}
@@ -201,23 +201,165 @@ input::placeholder{color:#2a2a2a}
 .empt{padding:36px 14px;text-align:center;color:#161616;font-size:13px;font-family:'JetBrains Mono',monospace;line-height:2.4}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(6px);background:#D4FF4E;color:#080808;border-radius:20px;padding:9px 20px;font-size:12px;font-weight:700;font-family:'JetBrains Mono',monospace;z-index:999;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* HERO DROP ZONE — primary landing element */
+.hero-drop-zone{width:100%;max-width:620px;margin:30px 0 22px}
+.hero-drop-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:42px 28px;background:radial-gradient(ellipse at 50% 30%,rgba(212,255,78,.04),transparent 60%);border:1.5px dashed rgba(212,255,78,.22);border-radius:20px;cursor:pointer;transition:all .25s;text-align:center}
+.hero-drop-inner:hover,.hero-drop-zone.drag .hero-drop-inner{background:radial-gradient(ellipse at 50% 30%,rgba(212,255,78,.08),transparent 55%);border-color:rgba(212,255,78,.45);border-style:solid;transform:translateY(-1px)}
+.hero-drop-icon{width:56px;height:56px;border-radius:16px;background:rgba(212,255,78,.08);border:1px solid rgba(212,255,78,.18);display:flex;align-items:center;justify-content:center;color:#D4FF4E;margin-bottom:4px}
+.hero-drop-inner:hover .hero-drop-icon{background:rgba(212,255,78,.14);border-color:rgba(212,255,78,.3);transform:scale(1.05)}
+.hero-drop-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:#f0f0f0;letter-spacing:-.3px}
+.hero-drop-sub{font-family:'DM Sans',sans-serif;font-size:12.5px;color:#666;max-width:420px;line-height:1.6}
+.hero-drop-hint{font-family:'JetBrains Mono',monospace;font-size:9px;color:#2a2a2a;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+
+.or-divider{width:100%;max-width:540px;display:flex;align-items:center;gap:12px;margin:4px 0 14px;opacity:.6}
+.or-divider::before,.or-divider::after{content:'';flex:1;height:1px;background:#141414}
+.or-divider span{font-family:'JetBrains Mono',monospace;font-size:9px;color:#333;letter-spacing:.14em;text-transform:uppercase}
+
+.upload-preview{margin-top:14px;border:1px solid rgba(212,255,78,.2);border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px;background:rgba(212,255,78,.04)}
+.upload-preview img{width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid #222}
+.upload-preview .pinfo{flex:1;min-width:0}
+.upload-preview .pname{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:#D4FF4E;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upload-preview .psub{font-family:'JetBrains Mono',monospace;font-size:10px;color:#4a4a4a}
+.upload-preview .prem{background:none;border:none;color:#444;cursor:pointer;font-size:18px;padding:4px 10px;transition:color .15s}
+.upload-preview .prem:hover{color:#FF6B6B}
+
+.resources{width:100%;max-width:720px;margin-top:40px}
+.res-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:#242424;text-transform:uppercase;letter-spacing:.18em;margin-bottom:14px;text-align:center}
+.res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:640px){.res-grid{grid-template-columns:repeat(2,1fr)}}
+.res-tile{background:#0b0b0b;border:1px solid #141414;border-radius:11px;padding:11px 13px;text-decoration:none;display:flex;flex-direction:column;gap:3px;transition:all .2s;cursor:pointer;text-align:left}
+.res-tile:hover{background:#111;border-color:#222;transform:translateY(-2px)}
+.res-tile.match{border-color:rgba(212,255,78,.3);background:rgba(212,255,78,.03);box-shadow:0 0 0 1px rgba(212,255,78,.1)}
+.res-tile-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;letter-spacing:-.2px}
+.res-tile-desc{font-family:'JetBrains Mono',monospace;font-size:9px;color:#2a2a2a}
+
+/* PREVIEW MODE — drop → context → visualize */
+#preview{position:fixed;inset:0;z-index:250;background:#060606;display:none;flex-direction:column;animation:pvIn .35s cubic-bezier(.4,0,.2,1)}
+#preview.open{display:flex}
+@keyframes pvIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.pv-header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #0e0e0e;flex-shrink:0}
+.pv-title{display:flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-size:14px;font-weight:800}
+.pv-logo{letter-spacing:-.5px}
+.pv-slash{color:#2a2a2a}
+.pv-actions{display:flex;gap:8px}
+.pv-body{display:flex;flex:1;overflow:hidden}
+.pv-left{width:360px;flex-shrink:0;border-right:1px solid #0e0e0e;display:flex;flex-direction:column;overflow:hidden}
+@media(max-width:900px){.pv-left{width:320px}}
+.pv-ref{padding:14px;border-bottom:1px solid #0e0e0e;flex-shrink:0;display:flex;align-items:center;gap:10px;min-height:48px}
+.pv-ref img{width:60px;height:60px;object-fit:cover;border-radius:8px;border:1px solid #1e1e1e;flex-shrink:0}
+.pv-ref-info{flex:1;min-width:0}
+.pv-ref-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(212,255,78,.5);text-transform:uppercase;letter-spacing:.14em;margin-bottom:3px}
+.pv-ref-name{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:#e0e0e0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-chat{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+.pv-chat::-webkit-scrollbar{width:2px}
+.pv-bai{align-self:flex-start;max-width:90%;background:#0d0d0d;border:1px solid #161616;border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:12.5px;line-height:1.7;color:#888}
+.pv-bai strong{color:#D4FF4E}
+.pv-buser{align-self:flex-end;max-width:85%;background:#0d0d0d;border:1px solid #181818;border-radius:16px 16px 4px 16px;padding:12px 14px;font-size:12.5px;line-height:1.7;color:#bbb}
+.pv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pv-chip{background:#111;border:1px solid #222;border-radius:18px;padding:6px 12px;font-size:11px;color:#888;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:all .15s}
+.pv-chip:hover{background:rgba(212,255,78,.07);color:#D4FF4E;border-color:rgba(212,255,78,.25)}
+.pv-input-row{display:flex;align-items:center;gap:8px;padding:12px 14px;border-top:1px solid #0e0e0e;flex-shrink:0}
+#pvIn{flex:1;background:#0d0d0d;border:1px solid #181818;border-radius:10px;color:#f0f0f0;font-size:12px;padding:10px 13px;outline:none}
+#pvIn:focus{border-color:rgba(212,255,78,.2)}
+#pvSend{width:40px;height:40px;border-radius:10px;background:#D4FF4E;color:#080808;border:none;font-size:16px;font-weight:700;cursor:pointer;flex-shrink:0}
+.pv-right{flex:1;display:flex;flex-direction:column;min-width:0;background:#0a0a0a}
+.pv-toolbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #0e0e0e;flex-shrink:0}
+.pv-device-switch{display:flex;gap:2px;background:#080808;border:1px solid #151515;border-radius:9px;padding:2px}
+.pv-dev{background:transparent;border:none;color:#444;font-family:'JetBrains Mono',monospace;font-size:10px;padding:5px 10px;border-radius:7px;cursor:pointer;transition:all .15s}
+.pv-dev.active{background:#141414;color:#D4FF4E}
+.pv-status{font-family:'JetBrains Mono',monospace;font-size:10px;color:#3a3a3a}
+.pv-frame-wrap{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:24px;background:repeating-linear-gradient(45deg,#070707,#070707 10px,#080808 10px,#080808 20px)}
+.pv-frame-wrap.tablet #pvFrame{width:768px;max-width:100%}
+.pv-frame-wrap.mobile #pvFrame{width:390px}
+#pvFrame{width:100%;height:100%;border:none;border-radius:12px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5);transition:width .3s}
+.pv-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#222;text-align:center}
+.pv-empty-icon{opacity:.3}
+.pv-empty-text{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em}
+
+/* Infinite rolling strip at bottom of landing */
+#resStrip{position:fixed;bottom:0;left:0;right:0;z-index:110;background:#0a0a0a;border-top:1px solid #141414;padding:12px 0 12px;pointer-events:none;overflow:hidden;display:block;transition:opacity .3s;box-shadow:0 -12px 30px rgba(8,8,8,.9)}
+#resStrip::before{content:"";position:absolute;top:-40px;left:0;right:0;height:40px;background:linear-gradient(180deg,transparent,rgba(8,8,8,.95));pointer-events:none}
+#resStrip.hide{opacity:0;pointer-events:none}
+.strip-label{text-align:center;font-family:'JetBrains Mono',monospace;font-size:8.5px;color:#3a3a3a;letter-spacing:.24em;text-transform:uppercase;margin-bottom:10px;padding:0 20px;position:relative;z-index:2}
+.strip-track{display:flex;gap:8px;animation:stripScroll 80s linear infinite;width:max-content;pointer-events:auto;position:relative;z-index:2}
+.strip-track:hover{animation-play-state:paused}
+@keyframes stripScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.strip-card{flex-shrink:0;background:#111;border:1px solid #1c1c1c;border-radius:9px;padding:9px 14px;text-decoration:none;display:flex;flex-direction:column;gap:2px;min-width:140px;transition:all .2s;cursor:pointer}
+.strip-card:hover{background:#181818;border-color:#2a2a2a;transform:translateY(-2px)}
+.strip-card-name{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:-.2px}
+.strip-card-cat{font-family:'JetBrains Mono',monospace;font-size:8px;color:#3a3a3a;letter-spacing:.08em;text-transform:uppercase}
 </style>
 </head>
 <body>
 <div id="search">
   <div class="logo">INSPO<span class="acc">.</span></div>
-  <div class="tagline">UI Design Inspiration · Powered by AI</div>
+  <div class="tagline">Drop inspiration · Build in your context</div>
+
+  <div class="hero-drop-zone" id="uploadZone">
+    <input type="file" id="sfile" accept="image/*" style="display:none"/>
+    <label for="sfile" class="hero-drop-inner" id="uploadInner">
+      <div class="hero-drop-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <div class="hero-drop-title">Drop a screenshot you love</div>
+      <div class="hero-drop-sub">INSPO adapts it to your context — your device, your brand, your use case</div>
+      <div class="hero-drop-hint">Drag image here or click to upload · PNG, JPG up to 5MB</div>
+    </label>
+    <div id="sprev" class="upload-preview" style="display:none"></div>
+  </div>
+
+  <div class="or-divider"><span>or describe what to build</span></div>
   <div class="srow">
-    <input id="si" placeholder="Search UI patterns, components, interactions..." autocomplete="off"/>
-    <button id="sbt">Search →</button>
+    <input id="si" placeholder="Try: Product card for e-commerce..." autocomplete="off"/>
+    <button id="sbt">Generate →</button>
   </div>
   <div class="chips" id="chips"></div>
-  <div class="s-sources">
-    <div class="s-row"><span class="s-lbl">Galleries</span><span class="s-tag" style="color:#FF6B6B">Collect UI</span><span class="s-tag" style="color:#FFB800">Screenlane</span><span class="s-tag" style="color:#00C9A7">Nicelydone</span><span class="s-tag" style="color:#6C63FF">UI Design Daily</span></div>
-    <div class="s-row"><span class="s-lbl">Resources</span><span class="s-tag" style="color:#6B9FFF">Behance</span><span class="s-tag" style="color:#EA4C89">Dribbble</span><span class="s-tag" style="color:#47CF73">CodePen</span><span class="s-tag" style="color:#5B9FFF">Framer</span><span class="s-tag" style="color:#D4FF4E">Toolfolio</span></div>
-    <div class="s-row"><span class="s-lbl">In the Wild</span><span class="s-tag" style="color:#D4FF4E;opacity:.8">Stripe · Linear · Vercel · Notion · Figma</span></div>
+
+  <div class="resources">
+    <div class="res-lbl">Explore top inspiration sources</div>
+    <div class="res-grid">
+      <a class="res-tile" href="https://mobbin.com" target="_blank" data-tags="mobile ios android app ui pattern">
+        <div class="res-tile-name" style="color:#A78BFA">Mobbin</div>
+        <div class="res-tile-desc">Mobile & web patterns</div>
+      </a>
+      <a class="res-tile" href="https://dribbble.com" target="_blank" data-tags="illustration creative art ui">
+        <div class="res-tile-name" style="color:#EA4C89">Dribbble</div>
+        <div class="res-tile-desc">Designer shots</div>
+      </a>
+      <a class="res-tile" href="https://www.behance.net" target="_blank" data-tags="portfolio case-study ui">
+        <div class="res-tile-name" style="color:#6B9FFF">Behance</div>
+        <div class="res-tile-desc">Full case studies</div>
+      </a>
+      <a class="res-tile" href="https://land-book.com" target="_blank" data-tags="website landing page marketing">
+        <div class="res-tile-name" style="color:#FFB800">Land-book</div>
+        <div class="res-tile-desc">Landing pages</div>
+      </a>
+      <a class="res-tile" href="https://godly.website" target="_blank" data-tags="website awwwards creative">
+        <div class="res-tile-name" style="color:#FF8E8E">Godly</div>
+        <div class="res-tile-desc">Divine websites</div>
+      </a>
+      <a class="res-tile" href="https://savee.it" target="_blank" data-tags="moodboard visual graphic">
+        <div class="res-tile-name" style="color:#00C9A7">Savee</div>
+        <div class="res-tile-desc">Visual moodboards</div>
+      </a>
+      <a class="res-tile" href="https://collectui.com" target="_blank" data-tags="component daily ui challenge">
+        <div class="res-tile-name" style="color:#FF6B6B">Collect UI</div>
+        <div class="res-tile-desc">Daily components</div>
+      </a>
+      <a class="res-tile" href="https://www.awwwards.com" target="_blank" data-tags="award animation interaction website">
+        <div class="res-tile-name" style="color:#FFCC00">Awwwards</div>
+        <div class="res-tile-desc">Award-winning sites</div>
+      </a>
+    </div>
   </div>
 </div>
+
+<div id="resStrip">
+  <div class="strip-label">100+ curated sources · scroll to explore</div>
+  <div class="strip-track" id="stripTrack"></div>
+</div>
+
 <div id="loading"><div class="ll">INSPO<span class="acc">.</span></div><div class="ldots"><span class="ld"></span><span class="ld"></span><span class="ld"></span></div><div class="lsub" id="lsub">Finding inspiration...</div></div>
 <div id="bar">
   <div class="bl"><div class="blogo" onclick="goHome()">INSPO<span class="acc">.</span></div><div class="qb" id="qb"></div><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#1a1a1a" id="rc"></span></div>
@@ -252,6 +394,43 @@ input::placeholder{color:#2a2a2a}
   </div>
 </div>
 <div id="cov" onclick="if(event.target===this)closeCols()"><div id="cpanel"><div class="ph"><span class="ptit">Collections</span><button class="xb" onclick="closeCols()">×</button></div><div class="pcr"><input id="nci" placeholder="New collection..."/><button class="ccb" onclick="mkCol()">+</button></div><div class="clist" id="clist"></div></div></div>
+
+<div id="preview">
+  <div class="pv-header">
+    <button class="back" onclick="closePreview()">← Home</button>
+    <div class="pv-title"><span class="pv-logo">INSPO<span class="acc">.</span></span><span class="pv-slash">/</span><span id="pvMode">Context</span></div>
+    <div class="pv-actions">
+      <button class="ib" onclick="exportHtml()" id="pvExport" style="display:none">⤓ Export</button>
+    </div>
+  </div>
+  <div class="pv-body">
+    <div class="pv-left">
+      <div class="pv-ref" id="pvRef"></div>
+      <div class="pv-chat" id="pvChat"></div>
+      <div class="pv-input-row"><input id="pvIn" placeholder="Describe changes..."/><button id="pvSend" onclick="pvSendMsg()">↑</button></div>
+    </div>
+    <div class="pv-right">
+      <div class="pv-toolbar">
+        <div class="pv-device-switch">
+          <button class="pv-dev active" data-dev="desktop" onclick="setDevice('desktop')">Desktop</button>
+          <button class="pv-dev" data-dev="tablet" onclick="setDevice('tablet')">Tablet</button>
+          <button class="pv-dev" data-dev="mobile" onclick="setDevice('mobile')">Mobile</button>
+        </div>
+        <div class="pv-status" id="pvStatus"></div>
+      </div>
+      <div class="pv-frame-wrap" id="pvFrameWrap">
+        <div class="pv-empty" id="pvEmpty">
+          <div class="pv-empty-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+          </div>
+          <div class="pv-empty-text">Answer a few questions to see your preview</div>
+        </div>
+        <iframe id="pvFrame" sandbox="allow-same-origin" style="display:none"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 <script>
 // ── CONFIG
@@ -267,30 +446,212 @@ var WILD = {
   "default":[{co:"Linear",sub:"The benchmark for SaaS UI",url:"https://linear.app",pat:"g3",desc:"Linear is the benchmark. Every interaction is deliberate: 150ms transitions, 4px radius, precise opacity tiers."},{co:"Vercel",sub:"Dashboard and product patterns",url:"https://vercel.com",pat:"g9",desc:"Vercel demonstrates exceptional dark UI: near-black surfaces, hairline borders at 8% white, status indicators."}]
 };
 var GR = ["g0","g1","g2","g3","g4","g5","g6","g7","g8","g9"];
-var EX = ["product card","glassmorphism UI","dark dashboard","button states","navigation menu","modal dialog","onboarding flow","form design","micro-interaction","pricing table"];
+var EX = ["Product card for e-commerce","Glassmorphism login for fintech","Dark dashboard for SaaS analytics","Onboarding for meditation app","Navigation for CRM","Pricing table for AI startup","Mobile checkout for food delivery","Empty state for productivity app","Hero section for crypto platform","Settings page for team collab"];
+var INDUSTRIES = ["e-commerce","SaaS","fintech","food delivery","health & wellness","crypto","B2B","education","travel","streaming"];
+
+// Extensive inspiration library — 60+ curated sources across categories
+var RESOURCES = [
+  // UI Pattern Galleries
+  {n:"Mobbin",u:"https://mobbin.com",c:"UI Patterns",col:"#A78BFA"},
+  {n:"Screenlane",u:"https://screenlane.com",c:"UI Patterns",col:"#FFB800"},
+  {n:"Nicelydone",u:"https://nicelydone.club",c:"UI Patterns",col:"#00C9A7"},
+  {n:"UI Design Daily",u:"https://uidesigndaily.com",c:"UI Patterns",col:"#6C63FF"},
+  {n:"Collect UI",u:"https://collectui.com",c:"UI Patterns",col:"#FF6B6B"},
+  {n:"Page Flows",u:"https://pageflows.com",c:"UX Flows",col:"#3B82F6"},
+  {n:"Dark Mode Design",u:"https://darkmodedesign.com",c:"UI Patterns",col:"#eeeeee"},
+  {n:"UI Garage",u:"https://uigarage.net",c:"UI Patterns",col:"#F59E0B"},
+  {n:"UI Sources",u:"https://www.uisources.com",c:"UI Patterns",col:"#EC4899"},
+  {n:"Calltoidea",u:"https://www.calltoidea.com",c:"UI Patterns",col:"#10B981"},
+  // Design Showcases
+  {n:"Dribbble",u:"https://dribbble.com",c:"Showcases",col:"#EA4C89"},
+  {n:"Behance",u:"https://www.behance.net",c:"Showcases",col:"#6B9FFF"},
+  {n:"Layers",u:"https://www.layers.to",c:"Showcases",col:"#14B8A6"},
+  {n:"Read.cv",u:"https://read.cv",c:"Showcases",col:"#F97316"},
+  {n:"Pttrns",u:"https://pttrns.com",c:"Showcases",col:"#8B5CF6"},
+  {n:"Typewolf",u:"https://www.typewolf.com",c:"Typography",col:"#F59E0B"},
+  {n:"Fonts In Use",u:"https://fontsinuse.com",c:"Typography",col:"#DC2626"},
+  // Websites
+  {n:"Awwwards",u:"https://www.awwwards.com",c:"Websites",col:"#FFCC00"},
+  {n:"Godly",u:"https://godly.website",c:"Websites",col:"#FF8E8E"},
+  {n:"Land-book",u:"https://land-book.com",c:"Websites",col:"#FFB800"},
+  {n:"SiteInspire",u:"https://www.siteinspire.com",c:"Websites",col:"#6366F1"},
+  {n:"Httpster",u:"https://httpster.net",c:"Websites",col:"#EF4444"},
+  {n:"Best Website Gallery",u:"https://bestwebsite.gallery",c:"Websites",col:"#06B6D4"},
+  {n:"Lapa Ninja",u:"https://www.lapa.ninja",c:"Websites",col:"#84CC16"},
+  {n:"One Page Love",u:"https://onepagelove.com",c:"Websites",col:"#EC4899"},
+  {n:"Minimal Gallery",u:"https://minimal.gallery",c:"Websites",col:"#eeeeee"},
+  {n:"Siteglare",u:"https://www.siteglare.com",c:"Websites",col:"#F97316"},
+  // Visual / Moodboard
+  {n:"Savee",u:"https://savee.it",c:"Moodboard",col:"#00C9A7"},
+  {n:"Pinterest",u:"https://pinterest.com",c:"Moodboard",col:"#E60023"},
+  {n:"Are.na",u:"https://are.na",c:"Moodboard",col:"#eaeaea"},
+  {n:"Cosmos",u:"https://www.cosmos.so",c:"Moodboard",col:"#8B5CF6"},
+  {n:"Niice",u:"https://niice.co",c:"Moodboard",col:"#EA4C89"},
+  {n:"Yelli.io",u:"https://yelli.io",c:"Moodboard",col:"#10B981"},
+  // Code & Components
+  {n:"CodePen",u:"https://codepen.io",c:"Code",col:"#47CF73"},
+  {n:"CSS Design Awards",u:"https://www.cssdesignawards.com",c:"Code",col:"#D946EF"},
+  {n:"Codrops",u:"https://tympanus.net/codrops",c:"Code",col:"#E8175D"},
+  {n:"Hover.dev",u:"https://www.hover.dev",c:"Components",col:"#06B6D4"},
+  {n:"HyperUI",u:"https://www.hyperui.dev",c:"Components",col:"#3B82F6"},
+  {n:"Tailwind UI",u:"https://tailwindui.com",c:"Components",col:"#06B6D4"},
+  {n:"shadcn/ui",u:"https://ui.shadcn.com",c:"Components",col:"#eeeeee"},
+  {n:"Radix UI",u:"https://www.radix-ui.com",c:"Components",col:"#eeeeee"},
+  {n:"Aceternity UI",u:"https://ui.aceternity.com",c:"Components",col:"#8B5CF6"},
+  {n:"21st.dev",u:"https://21st.dev",c:"Components",col:"#F59E0B"},
+  // Framer / No-code
+  {n:"Framer",u:"https://www.framer.com",c:"Templates",col:"#5B9FFF"},
+  {n:"Framerbase",u:"https://framerbase.com",c:"Templates",col:"#3B82F6"},
+  {n:"Framer Templates",u:"https://framer.university/templates",c:"Templates",col:"#6366F1"},
+  {n:"Webflow Showcase",u:"https://webflow.com/discover/popular",c:"Templates",col:"#4353FF"},
+  // Mobile specific
+  {n:"Mobbin iOS",u:"https://mobbin.com/browse/ios/apps",c:"Mobile",col:"#A78BFA"},
+  {n:"App Design Served",u:"https://appdesignserved.co",c:"Mobile",col:"#EA4C89"},
+  {n:"Designmodo",u:"https://designmodo.com",c:"Mobile",col:"#F43F5E"},
+  // Email
+  {n:"Really Good Emails",u:"https://reallygoodemails.com",c:"Email",col:"#FF6B6B"},
+  {n:"Email Love",u:"https://emaillove.com",c:"Email",col:"#EC4899"},
+  // Dashboard
+  {n:"Dashboard Design",u:"https://www.dashboarddesignpatterns.com",c:"Dashboard",col:"#D4FF4E"},
+  {n:"Statspot",u:"https://statspot.design",c:"Dashboard",col:"#10B981"},
+  // Icons & assets
+  {n:"Iconify",u:"https://icon-sets.iconify.design",c:"Icons",col:"#8B5CF6"},
+  {n:"Lucide",u:"https://lucide.dev",c:"Icons",col:"#F97316"},
+  {n:"Phosphor Icons",u:"https://phosphoricons.com",c:"Icons",col:"#AE7DAC"},
+  // Color
+  {n:"Coolors",u:"https://coolors.co",c:"Color",col:"#EF4444"},
+  {n:"Happy Hues",u:"https://www.happyhues.co",c:"Color",col:"#F59E0B"},
+  {n:"Realtime Colors",u:"https://realtimecolors.com",c:"Color",col:"#06B6D4"},
+  // Typography
+  {n:"Google Fonts",u:"https://fonts.google.com",c:"Fonts",col:"#4285F4"},
+  {n:"Font Share",u:"https://www.fontshare.com",c:"Fonts",col:"#eeeeee"},
+  // Live products
+  {n:"Linear",u:"https://linear.app",c:"In the Wild",col:"#5E6AD2"},
+  {n:"Stripe",u:"https://stripe.com",c:"In the Wild",col:"#635BFF"},
+  {n:"Vercel",u:"https://vercel.com",c:"In the Wild",col:"#eaeaea"},
+  {n:"Notion",u:"https://notion.so",c:"In the Wild",col:"#F5F5F5"},
+  {n:"Figma",u:"https://figma.com",c:"In the Wild",col:"#FF7262"},
+  {n:"Raycast",u:"https://raycast.com",c:"In the Wild",col:"#FF6363"},
+  {n:"Arc",u:"https://arc.net",c:"In the Wild",col:"#4FACFE"},
+  {n:"Apple",u:"https://apple.com",c:"In the Wild",col:"#aaaaaa"}
+];
+
+function initStrip(){
+  var track = $("stripTrack"); if(!track) return;
+  var html = "";
+  // Duplicate the list so scroll loops seamlessly
+  var src = RESOURCES.concat(RESOURCES);
+  src.forEach(function(r){
+    html += '<a class="strip-card" href="'+r.u+'" target="_blank">'
+      +'<div class="strip-card-name" style="color:'+r.col+'">'+r.n+'</div>'
+      +'<div class="strip-card-cat">'+r.c+'</div>'
+    +'</a>';
+  });
+  track.innerHTML = html;
+}
+initStrip();
+var ST = {q:"",results:[],cols:[],sel:null,chat:[],placed:0,apiDone:false,ml:false,screenshot:null};
 var SZ = [[240,320],[200,280],[280,360],[220,300],[250,250],[300,380],[200,270],[265,340],[240,310],[210,330],[280,280],[225,360]];
 var LY = [{x:60,yo:0},{x:330,yo:70},{x:610,yo:20},{x:895,yo:90},{x:1175,yo:15},{x:1465,yo:55},{x:1745,yo:30},{x:2030,yo:80}];
 var RH = 440;
-var ST = {q:"",results:[],cols:[],sel:null,chat:[],placed:0,apiDone:false,ml:false};
 var dropOpen = null;
 var $ = function(id){ return document.getElementById(id); };
 var uid = function(){ return Math.random().toString(36).slice(2,9); };
 
-// chips
+// Contextual chip suggestions: when user types "product card" we suggest industries
+function renderChips(){
+  var val = $("si").value.toLowerCase().trim();
+  var cc = $("chips"); cc.innerHTML = "";
+  if(!val){
+    EX.slice(0,5).forEach(function(ex){
+      var b = document.createElement("button");
+      b.className = "chip"; b.textContent = ex;
+      b.onclick = function(){ $("si").value = ex; renderChips(); $("si").focus(); };
+      cc.appendChild(b);
+    });
+  } else if(!/for |in |ecommerce|saas|fintech|crypto|health|delivery/i.test(val)){
+    // User has typed a pattern but no industry context — suggest some
+    var lbl = document.createElement("span");
+    lbl.style.cssText = "font-family:'JetBrains Mono',monospace;font-size:9px;color:#2a2a2a;margin-right:4px;align-self:center";
+    lbl.textContent = "For which industry?";
+    cc.appendChild(lbl);
+    INDUSTRIES.slice(0,5).forEach(function(ind){
+      var b = document.createElement("button");
+      b.className = "chip"; b.textContent = "for "+ind;
+      b.onclick = function(){
+        var v = $("si").value.trim();
+        $("si").value = v + " for " + ind;
+        renderChips(); $("si").focus();
+      };
+      cc.appendChild(b);
+    });
+  }
+  highlightMatchingResources(val);
+}
+
+// Highlight resource tiles that match search context. Returns count matched.
+function highlightMatchingResources(query, force){
+  var tiles = document.querySelectorAll(".res-tile");
+  tiles.forEach(function(t){ t.classList.remove("match"); });
+  var q = (query||"").toLowerCase().trim();
+  if(!q || (!force && q.length < 4)) return 0;
+  var matched = 0;
+  tiles.forEach(function(t){
+    var tags = (t.getAttribute("data-tags")||"").toLowerCase();
+    var name = (t.querySelector(".res-tile-name")||{}).textContent || "";
+    var desc = (t.querySelector(".res-tile-desc")||{}).textContent || "";
+    var hay = (tags+" "+name+" "+desc).toLowerCase();
+    var words = q.split(/\s+/).filter(function(w){ return w.length>2; });
+    for(var i=0;i<words.length;i++){
+      if(hay.indexOf(words[i])>=0){ t.classList.add("match"); matched++; break; }
+    }
+  });
+  return matched;
+}
+
+renderChips();
 var ei = 0;
-EX.slice(0,6).forEach(function(e){
-  var b = document.createElement("button");
-  b.className = "chip"; b.textContent = e;
-  b.onclick = function(){ $("si").value = e; };
-  $("chips").appendChild(b);
-});
 setInterval(function(){
   ei = (ei+1) % EX.length;
-  if(document.activeElement !== $("si")) $("si").placeholder = 'Try "' + EX[ei] + '"';
-}, 2500);
+  if(document.activeElement !== $("si") && !$("si").value) $("si").placeholder = "Try: " + EX[ei];
+}, 2800);
+
 $("si").onkeydown = function(e){ if(e.key === "Enter") go(); };
+$("si").oninput = renderChips;
 $("sbt").onclick = go;
 $("cin").onkeydown = function(e){ if(e.key === "Enter") sendMsg(); };
+
+// Screenshot upload handlers
+$("sfile").onchange = function(e){
+  var f = e.target.files[0]; if(!f) return;
+  handleUpload(f);
+};
+$("uploadZone").ondragover = function(e){ e.preventDefault(); $("uploadZone").classList.add("drag"); };
+$("uploadZone").ondragleave = function(){ $("uploadZone").classList.remove("drag"); };
+$("uploadZone").ondrop = function(e){
+  e.preventDefault(); $("uploadZone").classList.remove("drag");
+  var f = e.dataTransfer.files[0];
+  if(f && f.type.startsWith("image/")) handleUpload(f);
+};
+function handleUpload(file){
+  if(!file.type.startsWith("image/")){ toast("Image files only"); return; }
+  if(file.size > 5*1024*1024){ toast("Max 5MB"); return; }
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    var b64 = ev.target.result;
+    ST.screenshot = { data: b64.split(",")[1], type: file.type, name: file.name };
+    $("uploadInner").style.display = "none";
+    $("sprev").style.display = "flex";
+    $("sprev").innerHTML = '<img src="'+b64+'"/><div class="pinfo"><div class="pname">'+file.name+'</div><div class="psub">Will be used as context \u2713</div></div><button class="prem" onclick="clearScreenshot()">\u00d7</button>';
+  };
+  reader.readAsDataURL(file);
+}
+function clearScreenshot(){
+  ST.screenshot = null;
+  $("uploadInner").style.display = "flex";
+  $("sprev").style.display = "none";
+  $("sprev").innerHTML = "";
+}
 
 function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 2200); }
 function saveCols(){ try{ localStorage.setItem("inspo:v12", JSON.stringify(ST.cols)); }catch(e){} }
@@ -315,8 +676,18 @@ function mkWild(c){
 }
 
 // API
-function callAI(msg, sys){
-  var body = {model:"claude-sonnet-4-20250514",max_tokens:1500,messages:[{role:"user",content:msg}]};
+function callAI(msg, sys, img){
+  // msg can be string OR array of content blocks. img is optional {data, type}
+  var userContent;
+  if(img){
+    userContent = [
+      {type:"image",source:{type:"base64",media_type:img.type||"image/png",data:img.data}},
+      {type:"text",text:typeof msg==="string"?msg:""}
+    ];
+  } else {
+    userContent = msg;
+  }
+  var body = {model:"claude-sonnet-4-20250514",max_tokens:1800,messages:[{role:"user",content:userContent}]};
   if(sys) body.system = sys;
   return fetch("https://api.anthropic.com/v1/messages",{
     method:"POST",
@@ -330,14 +701,21 @@ function callAI(msg, sys){
   });
 }
 
-function sp(q, ex){
-  return "You are a senior UI/product designer curating inspiration for: \""+q+"\"\n"
-    +"Return 10 UI component variations ALL directly related to: \""+q+"\"\n"
+function sp(q, ex, hasImage){
+  var base = "You are a senior UI/product designer curating inspiration";
+  if(hasImage){
+    base += ".\nI'm showing you a SCREENSHOT of UI inspiration the user likes. Analyze its visual style, layout, and pattern.\n"
+      +"Then generate 10 UI variations that MATCH THE VISUAL LANGUAGE of the screenshot"
+      +(q?" but adapted for: \""+q+"\"":" across different industries (e-commerce, SaaS, fintech, health, etc.)")
+      +"\nEvery card must feel visually related to the reference image.\n";
+  } else {
+    base += " for: \""+q+"\"\nReturn 10 UI component variations ALL directly related to: \""+q+"\"\n"
+      +"IMPORTANT: Every single result must be a direct variation of \""+q+"\". Do not go off-topic.\n"
+      +"Vary ONLY: industry context, layout style, color scheme. Keep the core pattern identical.\n"
+      +"Example: if query is 'glassmorphism UI' — all 10 must be glassmorphism. One is a music player, one is a login form, one is a dashboard — but ALL use glassmorphism.\n";
+  }
+  return base
     +(ex&&ex.length?"MUST BE DIFFERENT from: "+ex.slice(-8).join("|")+"\n":"")
-    +"IMPORTANT: Every single result must be a direct variation of \""+q+"\". Do not go off-topic.\n"
-    +"Vary ONLY: industry context, layout style, color scheme. Keep the core pattern identical.\n"
-    +"Example: if query is 'glassmorphism UI' — all 10 must be glassmorphism. One is a music player, one is a login form, one is a dashboard — but ALL use glassmorphism.\n"
-    +"Example: if query is 'product card' — all 10 must be product cards. Different industries (fashion, SaaS, food, crypto) but all product cards.\n"
     +"Return ONLY a valid JSON array. No markdown. No special characters like arrows in strings.\n"
     +"Sources to mix: Collect UI, Screenlane, Nicelydone, UI Design Daily, Mobbin, Dribbble, Behance, CodePen, Framer, Toolfolio, Awwwards, Godly, Codrops, CSS-Tricks\n"
     +'[{"title":"Spotify Glass Player","source":"Dribbble","url":"https://dribbble.com/search/glassmorphism","pattern":"glassmorphism","industry":"music","style":"dark glass","description":"Music player with frosted glass card, album art blur background, glass controls.","tags":["glass","music","player"],"content":{"headline":"Blinding Lights","sub":"The Weeknd","price":"","tag":"Now Playing","stat":"3:24","cta":"Follow","meta":"128 BPM"}}]';
@@ -362,45 +740,250 @@ function parseCards(t){
   }
 }
 
-// Search
+// Search — text input routes to resource highlighting only. Image drop routes to preview.
 function go(){
-  var q=$("si").value.trim(); if(!q) return;
-  ST.q=q; ST.results=[]; ST.placed=0; ST.apiDone=false;
+  var q = $("si").value.trim();
+  var hasImg = !!ST.screenshot;
+  if(!q && !hasImg) return;
+  if(hasImg){
+    // Drop → context → preview flow
+    openPreview(q);
+    return;
+  }
+  // Text-only: highlight matching resources and scroll to them, don't open card grid
+  var matched = highlightMatchingResources(q, true);
+  if(matched === 0){
+    toast("No direct matches — explore the library or drop a screenshot");
+  } else {
+    toast(matched+" matching sources highlighted \u2193");
+    // Scroll to resources section
+    var rEl = document.querySelector(".resources");
+    if(rEl) rEl.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+}
+
+// ── PREVIEW MODE: drop → context → HTML visualization
+
+var PV = { step: 0, answers: {}, html: "", chat: [], initialQuery: "" };
+var PV_QUESTIONS = [
+  { q: "Where will this be used?", key: "context", opts: ["Website / Landing page","SaaS dashboard","Mobile app","Marketing email","Internal tool"] },
+  { q: "What's your brand vibe?", key: "vibe", opts: ["Minimal & clean","Bold & vibrant","Playful & fun","Corporate professional","Dark & moody"] },
+  { q: "Any specific constraints? (optional)", key: "constraints", free: true, placeholder: "e.g., dark mode, Inter font, brand color #5E6AD2, accessible AA" }
+];
+
+function openPreview(initialQ){
+  PV = { step: 0, answers: {}, html: "", chat: [], initialQuery: initialQ||"" };
   $("search").classList.add("out");
-  $("loading").classList.add("on");
-  $("lsub").textContent = 'Finding UI inspiration for "'+q+'"...';
-  callAI(sp(q)).then(function(res){
-    var real = parseCards(res);
-    var wild = getWild(q);
-    var mixed = real.slice();
-    if(wild[0]) mixed.splice(2,0,wild[0]);
-    if(wild[1]) mixed.splice(6,0,wild[1]);
-    ST.results = mixed;
-    $("loading").classList.remove("on");
-    $("cv").innerHTML = "";
-    $("vp").classList.add("on");
-    $("bar").classList.add("on");
-    $("qb").textContent = '"'+q+'"';
-    $("rc").textContent = mixed.length+" results";
-    placeBatch(mixed);
-    setTimeout(function(){
-      var gw = LY[LY.length-1].x+320;
-      camX = Math.max(0, Math.round((gw-window.innerWidth)/2));
-      camY = 60; applyT();
-    }, 50);
-    ST.apiDone = true;
-    return callAI(sp(q, real.map(function(r){ return r.title; }))).then(function(res2){
-      var more = parseCards(res2);
-      ST.results = ST.results.concat(more);
-      placeBatch(more);
-      $("rc").textContent = ST.results.length+" results";
-    });
+  $("resStrip").classList.add("hide");
+  $("preview").classList.add("open");
+  $("pvMode").textContent = "Context";
+  $("pvStatus").textContent = "";
+  $("pvExport").style.display = "none";
+  $("pvFrame").style.display = "none";
+  $("pvEmpty").style.display = "flex";
+  // Ref image
+  if(ST.screenshot){
+    var url = "data:"+(ST.screenshot.type||"image/png")+";base64,"+ST.screenshot.data;
+    $("pvRef").innerHTML = '<img src="'+url+'"/><div class="pv-ref-info"><div class="pv-ref-lbl">Your inspiration</div><div class="pv-ref-name">'+(ST.screenshot.name||"Screenshot")+'</div></div>';
+  } else {
+    $("pvRef").innerHTML = '<div class="pv-ref-info"><div class="pv-ref-lbl">Building from</div><div class="pv-ref-name">'+tr(initialQ||"Your description",40)+'</div></div>';
+  }
+  // Kick off: opening message + first question
+  var intro;
+  if(ST.screenshot){
+    intro = "I can see your screenshot. Let me ask a few quick questions so I can adapt it to **your context** — not just copy it.";
+  } else {
+    intro = "Let me ask a few quick questions so I can build \""+(initialQ||"this")+"\" the right way for your use case.";
+  }
+  PV.chat.push({ role:"ai", text: intro });
+  askQuestion();
+}
+
+function askQuestion(){
+  var qObj = PV_QUESTIONS[PV.step];
+  if(!qObj){ generateHTML(); return; }
+  PV.chat.push({ role:"ai", text: "**"+qObj.q+"**", question: qObj });
+  renderPvChat();
+}
+
+function answerQuestion(val){
+  var qObj = PV_QUESTIONS[PV.step];
+  if(!qObj) return;
+  PV.answers[qObj.key] = val;
+  PV.chat.push({ role:"user", text: val });
+  PV.step++;
+  setTimeout(askQuestion, 400);
+}
+
+function skipQuestion(){
+  PV.answers[PV_QUESTIONS[PV.step].key] = "";
+  PV.chat.push({ role:"user", text: "Skip" });
+  PV.step++;
+  setTimeout(askQuestion, 400);
+}
+
+function renderPvChat(){
+  var el = $("pvChat"); var html = "";
+  PV.chat.forEach(function(m,i){
+    if(m.role==="ai"){
+      html += '<div class="pv-bai">'+fmsg(m.text);
+      if(m.question && i===PV.chat.length-1){
+        html += '<div class="pv-chips">';
+        if(m.question.free){
+          // free-text: just show a skip chip
+          html += '<button class="pv-chip" onclick="skipQuestion()">Skip this</button>';
+        } else {
+          m.question.opts.forEach(function(o){
+            html += '<button class="pv-chip" onclick="answerQuestion(\''+o.replace(/'/g,"\\'")+'\')">'+o+'</button>';
+          });
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+    } else {
+      html += '<div class="pv-buser">'+fmsg(m.text)+'</div>';
+    }
+  });
+  el.innerHTML = html;
+  el.scrollTop = el.scrollHeight;
+}
+
+function pvSendMsg(){
+  var v = $("pvIn").value.trim(); if(!v) return;
+  $("pvIn").value = "";
+  // During question phase: treat as free-text answer to current question
+  if(PV.step < PV_QUESTIONS.length){
+    answerQuestion(v);
+    return;
+  }
+  // After HTML is generated: iteration request
+  PV.chat.push({ role:"user", text: v });
+  renderPvChat();
+  iterateHTML(v);
+}
+
+function uiPrinciplesPrompt(){
+  return "CORE UI PRINCIPLES (apply rigorously):\n"
+    +"- Spacing: 8px grid system (4, 8, 12, 16, 24, 32, 48, 64 scale)\n"
+    +"- Typography: modular scale (1.25 ratio); max 2 font families\n"
+    +"- Color: 60/30/10 rule; one accent for CTAs; WCAG AA contrast (4.5:1 body, 3:1 large)\n"
+    +"- Hierarchy: clear primary/secondary/tertiary via size, weight, color\n"
+    +"- Border radius: consistent scale (4/8/12/16px)\n"
+    +"- Whitespace: generous; don't crowd content\n"
+    +"- Alignment: strict grid; no arbitrary offsets\n"
+    +"- Interactions: subtle hover/active states (100-200ms ease)\n"
+    +"- Accessibility: semantic HTML, alt text, focus states\n"
+    +"- Modern CSS: flexbox, grid, clamp() for responsive type\n"
+    +"- Good font pairings: Inter+Instrument Serif, Geist+JetBrains Mono, DM Sans+DM Serif Display\n";
+}
+
+function generateHTML(){
+  $("pvMode").textContent = "Generating...";
+  $("pvStatus").textContent = "Creating your preview";
+  PV.chat.push({ role:"ai", text:"Got it. Generating a preview adapted to your context now..." });
+  renderPvChat();
+
+  var sys = "You are a senior product designer and front-end expert.\n"
+    +uiPrinciplesPrompt()+"\n"
+    +"The user dropped UI inspiration"+(ST.screenshot?" (screenshot attached)":"")+" and wants YOU to adapt it to THEIR context.\n"
+    +"Generate a complete, self-contained HTML page.\n"
+    +"REQUIREMENTS:\n"
+    +"- Single <!DOCTYPE html> file with inline <style> — no external JS\n"
+    +"- Use Google Fonts via <link> if needed\n"
+    +"- Responsive with proper viewport meta\n"
+    +"- Clean, professional, industry-ready quality\n"
+    +"- Use the visual language of the inspiration but adapted to the context\n"
+    +"- Keep it focused on the specific component/pattern in the inspiration\n"
+    +"Return ONLY the HTML code, nothing else. Start with <!DOCTYPE html>.";
+
+  var userMsg = "USER CONTEXT:\n"
+    +(PV.initialQuery?"Request: "+PV.initialQuery+"\n":"")
+    +"Where used: "+(PV.answers.context||"not specified")+"\n"
+    +"Brand vibe: "+(PV.answers.vibe||"not specified")+"\n"
+    +"Constraints: "+(PV.answers.constraints||"none")+"\n\n"
+    +(ST.screenshot?"I've attached the inspiration screenshot. Extract the pattern/layout/style and adapt it to my context.\n":"")
+    +"Generate the HTML preview now.";
+
+  callAI(userMsg, sys, ST.screenshot).then(function(res){
+    var html = extractHTML(res);
+    PV.html = html;
+    renderHTMLPreview(html);
+    $("pvMode").textContent = "Preview";
+    $("pvStatus").textContent = "Ready · chat to iterate";
+    $("pvExport").style.display = "inline-flex";
+    PV.chat.push({ role:"ai", text:"Here's your preview. Type what you'd like to change — e.g. *\"make it dark\"*, *\"bigger hero\"*, *\"swap primary to blue\"*." });
+    renderPvChat();
   }).catch(function(e){
-    $("loading").classList.remove("on");
-    $("search").classList.remove("out");
-    alert("Error: "+e.message);
+    PV.chat.push({ role:"ai", text:"Hit a snag: "+e.message+". Try again?" });
+    renderPvChat();
+    $("pvStatus").textContent = "Error";
   });
 }
+
+function iterateHTML(request){
+  $("pvStatus").textContent = "Updating...";
+  var sys = "You are a senior product designer. The user has an HTML preview and wants to iterate on it.\n"
+    +uiPrinciplesPrompt()+"\n"
+    +"Apply the requested change while preserving everything else. Return ONLY the updated complete HTML.";
+  var userMsg = "CURRENT HTML:\n"+PV.html+"\n\nCHANGE REQUEST: "+request+"\n\nReturn the full updated HTML.";
+  callAI(userMsg, sys, null).then(function(res){
+    var html = extractHTML(res);
+    PV.html = html;
+    renderHTMLPreview(html);
+    $("pvStatus").textContent = "Updated · "+new Date().toLocaleTimeString();
+    PV.chat.push({ role:"ai", text:"Done. What next?" });
+    renderPvChat();
+  }).catch(function(e){
+    PV.chat.push({ role:"ai", text:"Error: "+e.message });
+    renderPvChat();
+  });
+}
+
+function extractHTML(raw){
+  // Strip markdown fences if present
+  var m = raw.match(/```(?:html)?\s*([\s\S]*?)```/);
+  if(m) return m[1].trim();
+  // Find <!DOCTYPE...> start
+  var i = raw.indexOf("<!DOCTYPE");
+  if(i<0) i = raw.indexOf("<html");
+  if(i>=0) return raw.slice(i).trim();
+  return raw.trim();
+}
+
+function renderHTMLPreview(html){
+  var f = $("pvFrame");
+  f.style.display = "block";
+  $("pvEmpty").style.display = "none";
+  f.srcdoc = html;
+}
+
+function setDevice(d){
+  var wrap = $("pvFrameWrap");
+  wrap.classList.remove("tablet","mobile");
+  if(d!=="desktop") wrap.classList.add(d);
+  document.querySelectorAll(".pv-dev").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-dev")===d); });
+}
+
+function exportHtml(){
+  var blob = new Blob([PV.html], {type:"text/html"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = "inspo-preview.html"; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  toast("Downloaded \u2713");
+}
+
+function closePreview(){
+  $("preview").classList.remove("open");
+  $("search").classList.remove("out");
+  $("resStrip").classList.remove("hide");
+  $("si").value = "";
+  clearScreenshot();
+  PV = { step: 0, answers: {}, html: "", chat: [], initialQuery: "" };
+  renderChips();
+}
+
+$("pvIn").onkeydown = function(e){ if(e.key==="Enter") pvSendMsg(); };
 
 function placeBatch(cards){
   cards.forEach(function(c,i){
@@ -625,8 +1208,8 @@ function liveDemo(card){
 
   // ── PRODUCT / CARD / FEATURE
   if(/card|hover|product|feature|profile/.test(pattern)||(!pattern&&/card|hover|animation|interact|transition|flip|tilt/.test(txt))){
-    var hl=tr(co.headline||"Product",16); var sb=tr(co.sub||industry||card.source,20);
-    var pr=co.price||""; var tg=co.tag||""; var ct=tr(co.cta||"View",12); var st2=co.stat||"";
+    var hl=tr(co.headline||"Product",22); var sb=tr(co.sub||industry||card.source,28);
+    var pr=co.price||""; var tg=co.tag||""; var ct=tr(co.cta||"View",14); var st2=co.stat||"";
     if(v===0){
       return '<div style="position:absolute;inset:0;background:#080808;overflow:hidden;border-radius:18px">'
         +'<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% -5%,'+color+'14,transparent 60%)"></div>'
@@ -664,33 +1247,27 @@ function liveDemo(card){
         +'</div>'+src()
       +'</div>';
     }
-    // v2 profile
-    var ini=hl.split(" ").map(function(w){return w[0]||"";}).join("").slice(0,2).toUpperCase()||"AJ";
+    // v2 — horizontal product card with image + details
     return '<div style="position:absolute;inset:0;background:#080808;overflow:hidden;border-radius:18px">'
-      +'<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% -10%,'+color+'12,transparent 55%)"></div>'
-      +'<div style="position:absolute;top:9%;left:9%;right:9%">'
-        +'<div style="background:#101010;border:1px solid #1e1e1e;border-radius:17px;padding:16px 14px;box-shadow:0 20px 50px rgba(0,0,0,.75)">'
-          +'<div style="display:flex;align-items:center;gap:11px;margin-bottom:13px">'
-            +'<div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,'+color+'40,'+color+'15);border:2px solid '+color+'30;display:flex;align-items:center;justify-content:center;flex-shrink:0">'
-              +'<span style="font-family:\'Syne\',sans-serif;font-size:13px;font-weight:800;color:'+color+';opacity:.85">'+ini+'</span>'
-            +'</div>'
-            +'<div style="flex:1;min-width:0">'
-              +'<div style="font-family:\'Syne\',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+hl+'</div>'
-              +'<div style="font-family:\'DM Sans\',sans-serif;font-size:8.5px;color:rgba(255,255,255,.3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+sb+'</div>'
-            +'</div>'
-            +(pr?'<div style="font-family:\'JetBrains Mono\',monospace;font-size:9px;color:'+color+';background:'+color+'12;border:1px solid '+color+'22;border-radius:6px;padding:3px 8px;flex-shrink:0">'+pr+'</div>':'')
+      +'<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 100% 50%,'+color+'10,transparent 55%)"></div>'
+      +'<div style="position:absolute;inset:0;display:flex;flex-direction:column">'
+        +'<div style="flex:1;background:linear-gradient(135deg,'+color+'18,'+color+'06);border-bottom:1px solid '+color+'14;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden">'
+          +'<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,'+color+'22,transparent 65%)"></div>'
+          +(tg?'<div style="position:absolute;top:10px;left:12px;background:'+color+';border-radius:5px;padding:3px 9px;font-family:\'JetBrains Mono\',monospace;font-size:7.5px;font-weight:700;color:#080808">'+tg+'</div>':'')
+          +(pr?'<div style="position:absolute;top:10px;right:12px;font-family:\'Syne\',sans-serif;font-size:16px;font-weight:800;color:'+color+';letter-spacing:-.5px">'+pr+'</div>':'')
+          +'<div style="width:56px;height:56px;border-radius:14px;background:'+color+'22;border:1.5px solid '+color+'35;display:flex;align-items:center;justify-content:center">'
+            +'<div style="width:24px;height:24px;border-radius:7px;background:'+color+';opacity:.5"></div>'
           +'</div>'
-          +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:12px">'
-            +[["Posts","142"],["Followers",st2||"2.8k"],["Likes","18k"]].map(function(s){
-              return '<div style="text-align:center;background:#0d0d0d;border:1px solid #181818;border-radius:9px;padding:7px 4px">'
-                +'<div style="font-family:\'Syne\',sans-serif;font-size:11px;font-weight:700;color:#ddd">'+s[1]+'</div>'
-                +'<div style="font-family:\'JetBrains Mono\',monospace;font-size:6.5px;color:#2a2a2a;margin-top:2px">'+s[0]+'</div>'
-              +'</div>';
-            }).join("")
+        +'</div>'
+        +'<div style="padding:12px 13px;display:flex;flex-direction:column;gap:7px">'
+          +'<div>'
+            +'<div style="font-family:\'Syne\',sans-serif;font-size:12px;font-weight:800;color:rgba(255,255,255,.9);letter-spacing:-.3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:3px">'+hl+'</div>'
+            +'<div style="font-family:\'DM Sans\',sans-serif;font-size:9px;color:rgba(255,255,255,.3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+sb+'</div>'
           +'</div>'
+          +(st2?'<div style="font-family:\'JetBrains Mono\',monospace;font-size:9px;color:#F59E0B">\u2605 '+st2+'</div>':'')
           +'<div style="display:flex;gap:7px">'
-            +'<div style="flex:1;background:'+color+';border-radius:9px;padding:9px;text-align:center;font-family:\'Syne\',sans-serif;font-size:10px;font-weight:700;color:#080808;box-shadow:0 6px 18px '+color+'40">'+ct+'</div>'
-            +'<div style="flex:1;background:#141414;border:1px solid #222;border-radius:9px;padding:9px;text-align:center;font-family:\'Syne\',sans-serif;font-size:10px;font-weight:600;color:#3a3a3a">Message</div>'
+            +'<div style="flex:1;background:'+color+';border-radius:8px;padding:8px;text-align:center;font-family:\'Syne\',sans-serif;font-size:10px;font-weight:700;color:#080808;box-shadow:0 6px 16px '+color+'40">'+ct+' \u2192</div>'
+            +'<div style="width:36px;background:#141414;border:1px solid #222;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#333">&#9825;</div>'
           +'</div>'
         +'</div>'
       +'</div>'+src()
@@ -905,7 +1482,7 @@ vp.addEventListener("wheel",function(e){
 
 function loadMore(){
   if(ST.ml||!ST.apiDone) return; ST.ml=true; showP("Loading more...");
-  callAI(sp(ST.q, ST.results.map(function(r){return r.title;}))).then(function(res){
+  callAI(sp(ST.q, ST.results.map(function(r){return r.title;}), false)).then(function(res){
     var more=parseCards(res); ST.results=ST.results.concat(more); placeBatch(more);
     $("rc").textContent=ST.results.length+" results";
   }).catch(function(){}).then(function(){ hideP(); ST.ml=false; });
@@ -1077,7 +1654,7 @@ function renderCList(){
 function delCol(id){ ST.cols=ST.cols.filter(function(c){return c.id!==id;}); saveCols(); renderCList(); updCnt(); toast("Deleted"); }
 function rmFromCol(cid,iid){ var c=ST.cols.find(function(x){return x.id===cid;}); if(c){c.items=c.items.filter(function(i){return i.id!==iid;}); saveCols(); renderCList(); updCnt(); toast("Removed");} }
 function openChatFromCol(id){ for(var i=0;i<ST.cols.length;i++){var item=ST.cols[i].items.find(function(x){return x.id===id;}); if(item){if(!ST.results.find(function(r){return r.id===id;})) ST.results.push(item); openChat(id); break;}} }
-function goHome(){ $("vp").classList.remove("on"); $("bar").classList.remove("on"); $("pill").classList.remove("on"); $("chat").classList.remove("open"); $("search").classList.remove("out"); $("si").value=""; $("cv").innerHTML=""; ST.results=[]; ST.placed=0; camX=0; camY=0; vX=0; vY=0; }
+function goHome(){ $("vp").classList.remove("on"); $("bar").classList.remove("on"); $("pill").classList.remove("on"); $("chat").classList.remove("open"); $("search").classList.remove("out"); $("resStrip").classList.remove("hide"); $("si").value=""; $("cv").innerHTML=""; ST.results=[]; ST.placed=0; camX=0; camY=0; vX=0; vY=0; clearScreenshot(); renderChips(); }
 
 loadCols(); updCnt(); renderCList();
 </script>
